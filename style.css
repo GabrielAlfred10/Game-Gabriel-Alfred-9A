@@ -1,0 +1,132 @@
+/* Styling Dasar */
+body {
+    font-family: 'Roboto', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+    background-color: #f0f8ff; /* Warna latar belakang cerah */
+    color: #333;
+}
+
+.container {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    width: 90%;
+    max-width: 450px;
+}
+
+h1 {
+    color: #4682B4; /* Biru Baja */
+    margin-bottom: 20px;
+    font-size: 2em;
+}
+
+/* Area Status */
+.status-message {
+    margin-bottom: 20px;
+    padding: 10px;
+    background-color: #e0f7fa;
+    border-radius: 5px;
+    font-size: 1.2em;
+    font-weight: 700;
+}
+
+/* Papan Permainan */
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-gap: 10px;
+    width: 300px; /* Lebar papan di desktop */
+    margin: 0 auto 20px auto;
+}
+
+.cell {
+    width: 100px;
+    height: 100px;
+    background-color: #fff;
+    border: 3px solid #4682B4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3em;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    user-select: none;
+    border-radius: 5px;
+}
+
+.cell:hover {
+    background-color: #f0f0f0;
+}
+
+/* Tanda X dan O */
+.cell.X {
+    color: #FF6347; /* Merah Tomat */
+}
+
+.cell.O {
+    color: #3CB371; /* Hijau Sedang Laut */
+}
+
+/* Garis Kemenangan */
+.cell.win {
+    background-color: #7FFF00; /* Hijau Terang Kapur */
+    transform: scale(1.05);
+}
+
+/* Tombol Reset */
+.btn {
+    padding: 12px 25px;
+    background-color: #4682B4;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: 700;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.btn:hover {
+    background-color: #396a92;
+    transform: translateY(-2px);
+}
+
+/* Responsif untuk layar kecil */
+@media (max-width: 450px) {
+    .container {
+        padding: 20px;
+    }
+    
+    h1 {
+        font-size: 1.5em;
+    }
+
+    .board {
+        width: 100%; /* Papan mengambil lebar penuh yang tersedia */
+        max-width: 300px; /* Batasi agar tidak terlalu besar */
+    }
+
+    .cell {
+        width: auto; /* Biarkan grid menentukan lebar */
+        height: 80px; /* Kurangi tinggi */
+        font-size: 2.5em; /* Kurangi ukuran font */
+    }
+}
+
+/* Footer Sederhana */
+footer {
+    width: 100%;
+    text-align: center;
+    padding: 10px 0;
+    margin-top: 20px;
+    color: #888;
+    font-size: 0.8em;
+}
